@@ -41,7 +41,7 @@ export default function Navbar({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
       
-      const sections = ['home', 'projects', 'research', 'system-design', 'aboutme', 'contact']
+      const sections = ['home', 'aboutme', 'projects', 'explore', 'contact']
       const scrollPosition = window.scrollY + 100
 
       for (const section of sections) {
@@ -102,31 +102,29 @@ export default function Navbar({
             Case Studies
           </Link>
           <span className={`text-[var(--text-secondary)]/30 nav-item-fade`} style={{ animationDelay: '0.145s' }}>|</span>
-          <a
-            href={getNavLink('research')}
-            onClick={() => handleNavClick('research')}
+          <Link
+            href="/research"
             className={`nav-link px-1 lg:px-1.5 xl:px-3 py-1 text-xs xl:text-sm font-medium transition-all duration-300 whitespace-nowrap rounded-lg nav-item-fade ${
-              activeNav === 'research'
+              pathname === '/research'
                 ? 'text-[var(--text-primary)] bg-[var(--bg-primary)]/30 scale-105'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-primary)]/20 hover:scale-105'
             }`}
             style={{ animationDelay: '0.147s' }}
           >
             Research
-          </a>
+          </Link>
           <span className={`text-[var(--text-secondary)]/30 nav-item-fade`} style={{ animationDelay: '0.15s' }}>|</span>
-          <a
-            href={getNavLink('system-design')}
-            onClick={() => handleNavClick('system-design')}
+          <Link
+            href="/system-design"
             className={`nav-link px-1 lg:px-1.5 xl:px-3 py-1 text-xs xl:text-sm font-medium transition-all duration-300 whitespace-nowrap rounded-lg nav-item-fade ${
-              activeNav === 'system-design'
+              pathname.startsWith('/system-design')
                 ? 'text-[var(--text-primary)] bg-[var(--bg-primary)]/30 scale-105'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-primary)]/20 hover:scale-105'
             }`}
             style={{ animationDelay: '0.1485s' }}
           >
             <span className="xl:hidden">Design</span><span className="hidden xl:inline">System Design</span>
-          </a>
+          </Link>
           <span className={`text-[var(--text-secondary)]/30 nav-item-fade`} style={{ animationDelay: '0.15s' }}>|</span>
           <a
             href="/Habeeb-Owoade-CV.pdf"
@@ -249,31 +247,29 @@ export default function Navbar({
               Case Studies
             </Link>
             <span className={`text-[var(--text-secondary)]/30 flex-shrink-0 nav-item-fade`} style={{ animationDelay: '0.145s' }}>|</span>
-            <a
-              href={getNavLink('research')}
-              onClick={() => handleNavClick('research')}
+            <Link
+              href="/research"
               className={`nav-link px-2 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap rounded-lg flex-shrink-0 nav-item-fade ${
-                activeNav === 'research'
+                pathname === '/research'
                   ? 'text-[var(--text-primary)] bg-[var(--bg-primary)]/30 scale-105'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-primary)]/20 hover:scale-105'
               }`}
               style={{ animationDelay: '0.147s' }}
             >
               Research
-            </a>
+            </Link>
             <span className={`text-[var(--text-secondary)]/30 flex-shrink-0 nav-item-fade`} style={{ animationDelay: '0.15s' }}>|</span>
-            <a
-              href={getNavLink('system-design')}
-              onClick={() => handleNavClick('system-design')}
+            <Link
+              href="/system-design"
               className={`nav-link px-2 py-1 text-xs font-medium transition-all duration-300 whitespace-nowrap rounded-lg flex-shrink-0 nav-item-fade ${
-                activeNav === 'system-design'
+                pathname.startsWith('/system-design')
                   ? 'text-[var(--text-primary)] bg-[var(--bg-primary)]/30 scale-105'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-primary)]/20 hover:scale-105'
               }`}
               style={{ animationDelay: '0.1485s' }}
             >
               System Design
-            </a>
+            </Link>
             <span className={`text-[var(--text-secondary)]/30 flex-shrink-0 nav-item-fade`} style={{ animationDelay: '0.15s' }}>|</span>
             <a
               href="/Habeeb-Owoade-CV.pdf"

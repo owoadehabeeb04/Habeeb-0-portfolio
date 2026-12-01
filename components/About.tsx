@@ -188,7 +188,7 @@ export default function About() {
 
               <p className="text-base md:text-lg lg:text-xl text-[var(--text-secondary)] leading-relaxed">
                 Alongside product work, I do{' '}
-                <a href="#research" className="text-[var(--text-primary)] font-semibold underline decoration-2 underline-offset-4">
+                <a href="/research" className="text-[var(--text-primary)] font-semibold underline decoration-2 underline-offset-4">
                   research
                 </a>{' '}
                 on how LLM agents fail and how to make their actions safer. I have published two preprints, and I write up what I build as{' '}
@@ -196,7 +196,7 @@ export default function About() {
                   case studies
                 </a>
                 . I am also learning{' '}
-                <a href="#system-design" className="text-[var(--text-primary)] font-semibold underline decoration-2 underline-offset-4">
+                <a href="/system-design" className="text-[var(--text-primary)] font-semibold underline decoration-2 underline-offset-4">
                   system design
                 </a>
                 , starting with Pastebin: designed for scale on paper, then built and run as one local copy.

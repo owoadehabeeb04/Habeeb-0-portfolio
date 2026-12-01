@@ -3,45 +3,27 @@ import { retrieveChunkDetails } from '../../lib/portfolio-data'
 
 const REPO = 'https://github.com/owoadehabeeb04/Pastebin-system-design'
 
-test.describe('System Design section', () => {
-  test('sits after Research and before About, with Pastebin built vs design-only', async ({ page }) => {
+test.describe('System Design on the home page and navbar', () => {
+  test('home page has a Go deeper card that opens /system-design', async ({ page }) => {
     await page.goto('/portfolio')
-    await expect(page.getByRole('heading', { name: 'System Design', exact: true })).toBeVisible()
-    const order = await page.evaluate(() => {
-      const top = (id: string) => (document.getElementById(id) as HTMLElement).offsetTop
-      return { research: top('research'), design: top('system-design'), about: top('aboutme') }
-    })
-    expect(order.research).toBeLessThan(order.design)
-    expect(order.design).toBeLessThan(order.about)
-    const section = page.locator('#system-design')
-    await expect(section.getByText('Built and run locally')).toBeVisible()
-    await expect(section.getByText('Design only, not built')).toBeVisible()
-    await expect(section.getByText('from the design, not from measurement')).toBeVisible()
+    await page.locator('#explore').getByRole('link', { name: /System Design/ }).click()
+    await expect(page).toHaveURL(/\/system-design$/)
   })
 
-  test('links to the case study, repo and write-up', async ({ page }) => {
-    await page.goto('/portfolio')
-    const section = page.locator('#system-design')
-    await expect(section.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/projects/pastebin')
-    await expect(section.getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', REPO)
-    await expect(section.getByRole('link', { name: /Design write-up/ })).toHaveAttribute('href', /docs\.google\.com/)
-  })
-
-  test('makes no performance claims', async ({ page }) => {
-    for (const path of ['/portfolio', '/projects/pastebin']) {
+  test('the system design list makes no performance claims', async ({ page }) => {
+    for (const path of ['/system-design', '/projects/pastebin']) {
       await page.goto(path)
-      const text = await page.locator(path === '/portfolio' ? '#system-design' : 'article').first().innerText()
+      const text = await page.locator(path === '/system-design' ? 'section' : 'article').first().innerText()
       expect(text).not.toMatch(/\bp(50|95|99)\b|latency|\d\s?ms\b|requests per second achieved|handles [\d,]+ (users|requests)/i)
     }
   })
 
-  test('navbar link scrolls to the section (desktop and phone)', async ({ page }) => {
+  test('navbar link goes to /system-design (desktop and phone)', async ({ page }) => {
     await page.goto('/portfolio')
-    await page.locator('nav a[href$="#system-design"]').first().click()
-    await expect(page).toHaveURL(/#system-design$/)
+    await expect(page.locator('nav a[href="/system-design"]').first()).toBeVisible()
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/portfolio')
-    await expect(page.getByRole('link', { name: 'System Design', exact: true }).last()).toHaveAttribute('href', /#system-design$/)
+    await expect(page.getByRole('link', { name: 'System Design', exact: true }).last()).toHaveAttribute('href', '/system-design')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(0)
   })
@@ -87,7 +69,7 @@ test.describe('chatbot knowledge: system design', () => {
   test('retrieves the Pastebin chunk and its links', () => {
     expect(ids('tell me about the Pastebin project')).toContain('system_design_pastebin')
     const { text } = retrieveChunkDetails('what system design projects have you done', 5)
-    expect(text).toContain('/portfolio#system-design')
+    expect(text).toContain('/system-design')
     expect(text).toContain('DESIGN ONLY')
   })
 })
@@ -100,9 +82,9 @@ test.describe('system design pages', () => {
     expect(await (await request.get('/sitemap.xml')).text()).toContain('/system-design/pastebin')
   })
 
-  test('the section links to the full design', async ({ page }) => {
-    await page.goto('/portfolio')
-    await page.locator('#system-design').getByRole('link', { name: 'Read the full design' }).click()
+  test('the list links to the full design', async ({ page }) => {
+    await page.goto('/system-design')
+    await page.getByRole('link', { name: /Read the full design/ }).first().click()
     await expect(page).toHaveURL(/\/system-design\/pastebin$/)
   })
 

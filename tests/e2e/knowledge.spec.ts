@@ -26,7 +26,7 @@ test.describe('chatbot knowledge', () => {
 
   test('links to the section and the academic CV', () => {
     const { text } = retrieveChunkDetails('what research have you done', 5)
-    expect(text).toContain('/portfolio#research')
+    expect(text).toContain('/research')
     expect(text).toContain('/Habeeb-Owoade-Academic-CV.pdf')
   })
 

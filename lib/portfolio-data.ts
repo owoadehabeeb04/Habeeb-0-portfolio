@@ -27,7 +27,7 @@ ${study.decisions.map(d => `    - ${d.title}: ${d.choice} (Trade-off: ${d.tradeo
 
 
 // Research chunks are built from the same data as the Research section, so the site and the chatbot never disagree
-const researchLinks = `[Research & Publications](/portfolio#research) | [${academicCv.label}](${academicCv.url})`
+const researchLinks = `[Research & Publications](/research) | [${academicCv.label}](${academicCv.url})`
 
 const researchChunks = [
   {
@@ -97,7 +97,7 @@ const systemDesignChunks = systemDesigns.map(project => ({
       project.links.caseStudy && `[${project.title} case study](${project.links.caseStudy})`,
       project.links.repo && `[GitHub](${project.links.repo})`,
       project.links.writeUp && `[Design write-up](${project.links.writeUp})`,
-      '[System Design section](/portfolio#system-design)',
+      '[System Design section](/system-design)',
     ].filter(Boolean).join(' | ')}`,
 }))
 
@@ -107,7 +107,7 @@ export const portfolioChunks = [
     keywords: ['who', 'habeeb', 'about', 'graduate', 'education', 'university', 'contact', 'email', 'phone', 'social', 'links', 'summary', 'location', 'lagos'],
     content: `Habeeb Owoade (Owoade Habeeb Temitope) is a Full-Stack Software Engineer & AI Systems Researcher based in Lagos, Nigeria. He graduated from Bowen University in July 2026 with a B.Sc. in Software Engineering (CGPA 4.71/5.00, Top 1% of his cohort).
 
-    He ships AI-powered SaaS, fintech, insurtech and e-commerce products for real users, working remotely with Nigerian and US-based teams. He builds the parts that make software trustworthy: signed and idempotent webhooks, role-based access control, background job queues, read-only bank connections and AI agents with a human in the loop. He is the author of two published preprints on LLM agent reliability and review-gated AI architecture, and is currently going deep on system design and distributed-systems fundamentals (see his Pastebin design at [System Design](/portfolio#system-design)). Research interests: LLM agents and agentic systems, agent reliability and validation, tool-using language models, AI evaluation and benchmarking, and human-in-the-loop AI (see [Research & Publications](/portfolio#research)).
+    He ships AI-powered SaaS, fintech, insurtech and e-commerce products for real users, working remotely with Nigerian and US-based teams. He builds the parts that make software trustworthy: signed and idempotent webhooks, role-based access control, background job queues, read-only bank connections and AI agents with a human in the loop. He is the author of two published preprints on LLM agent reliability and review-gated AI architecture, and is currently going deep on system design and distributed-systems fundamentals (see his Pastebin design at [System Design](/system-design)). Research interests: LLM agents and agentic systems, agent reliability and validation, tool-using language models, AI evaluation and benchmarking, and human-in-the-loop AI (see [Research & Publications](/research)).
     
     CONTACT:
     - Email: owoadehabeeb04@gmail.com
