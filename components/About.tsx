@@ -183,7 +183,7 @@ export default function About() {
               </p> */}
 
               <p className="text-base md:text-lg lg:text-xl text-[var(--text-secondary)] leading-relaxed">
-                I completed my SIWES internship at NSIA Insurance Limited Nigeria, where I gained hands-on industry experience and a clearer understanding of how software operates within large organizations. I graduated from Bowen University in 2026 with a B.Sc. in Software Engineering, with multiple completed projects and a strong drive to keep learning, building, and refining my craft.
+                I completed my SIWES internship at NSIA Insurance Limited Nigeria, where I gained hands-on industry experience and a clearer understanding of how software operates within large organizations. I graduated from Bowen University in 2026 with a B.Sc. in Software Engineering with First Class honours (CGPA 4.71/5.00), with multiple completed projects and a strong drive to keep learning, building, and refining my craft.
               </p>
 
               <p className="text-base md:text-lg lg:text-xl text-[var(--text-secondary)] leading-relaxed">
